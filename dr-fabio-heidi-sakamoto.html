@@ -924,12 +924,14 @@
         display: none;
         position: absolute;
         top: 100%; left: 0; right: 0;
-        background: rgba(45, 42, 36, 0.95);
+        background: rgba(240, 236, 228, 0.98);
         backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
         padding: 1.5rem;
         gap: 1.2rem;
-        border-bottom: 1px solid var(--glass-border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
       }
       .nav-links.ativo { display: flex; }
       .menu-toggle { display: block; }
