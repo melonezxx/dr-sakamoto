@@ -913,8 +913,9 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s ease;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
     }
 
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -1361,9 +1362,15 @@
     // Animação ao rolar
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Para de observar após animar (otimiza mobile)
+        }
       });
-    }, { threshold: 0.1 });
+    }, { 
+      threshold: 0.03, // Ativa assim que 3% do elemento entra na tela
+      rootMargin: "0px 0px -40px 0px" // Dispara um pouco antes de tocar o rodapé da tela
+    });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 
